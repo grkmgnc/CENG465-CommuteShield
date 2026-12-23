@@ -1,0 +1,34 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Restore dependencies
+        run: dotnet restore CommuteShield.sln
+
+      - name: Build
+        run: dotnet build CommuteShield.sln --no-restore --configuration Release
+
+      - name: Format check
+        run: dotnet format CommuteShield.sln --verify-no-changes
+
+      - name: Unit tests
+        run: dotnet test tests/CommuteShield.UnitTests --no-build --configuration Release --verbosity normal
+
+      - name: Integration tests
+        run: dotnet test tests/CommuteShield.IntegrationTests --no-build --configuration Release --verbosity normal

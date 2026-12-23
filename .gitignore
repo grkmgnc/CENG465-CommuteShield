@@ -1,0 +1,29 @@
+# .NET
+bin/
+obj/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+.vs/
+TestResults/
+coverage/
+
+# Environment & Secrets
+.env
+*.pfx
+*.key
+*.pem
+appsettings.Local.json
+
+# IDE & OS
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local agent instructions & internal docs
+AGENTS.md
+docs/
